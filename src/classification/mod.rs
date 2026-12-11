@@ -120,13 +120,12 @@ where
             self.profiles
                 .iter()
                 .max_by_key(|profile| profile.maximum_input_characters)
-                .map(|profile| {
+                .map_or_else(Vec::new, |profile| {
                     vec![ClassificationCacheKey {
                         model: profile.endpoint.model().to_owned(),
                         policy_version: self.policy_version.clone(),
                     }]
                 })
-                .unwrap_or_default()
         } else {
             eligible
         }
