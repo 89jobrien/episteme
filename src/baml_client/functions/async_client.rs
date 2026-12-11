@@ -129,17 +129,64 @@ macro_rules! baml_function_async {
 // Generate function structs
 // =============================================================================
 
-baml_function_async!(AggregateDocumentIntelligence(classification: &types::DocumentClassification, chunks: &[types::IntelligenceChunkOutput], ) -> (stream_types::DocumentIntelligenceOutput, types::DocumentIntelligenceOutput));
+baml_function_async!(
+    AggregateDocumentIntelligence(
+        classification: &types::DocumentClassification,
+        chunks: &[types::IntelligenceChunkOutput],
+    ) -> (
+        stream_types::DocumentIntelligenceOutput,
+        types::DocumentIntelligenceOutput
+    )
+);
 
-baml_function_async!(AggregateResearchChunks(classification: &types::DocumentClassification, chunks: &[types::ResearchChunkOutput], ) -> (stream_types::AggregatedResearchOutput, types::AggregatedResearchOutput));
+baml_function_async!(
+    AggregateResearchChunks(
+        classification: &types::DocumentClassification,
+        chunks: &[types::ResearchChunkOutput],
+    ) -> (
+        stream_types::AggregatedResearchOutput,
+        types::AggregatedResearchOutput
+    )
+);
 
-baml_function_async!(ClassifyDocument(document: impl AsRef<str> + BamlEncode, ) -> (stream_types::DocumentClassification, types::DocumentClassification));
+baml_function_async!(
+    ClassifyDocument(
+        document: impl AsRef<str> + BamlEncode,
+    ) -> (
+        stream_types::DocumentClassification,
+        types::DocumentClassification
+    )
+);
 
-baml_function_async!(DistillResearch(document: impl AsRef<str> + BamlEncode, classification: &types::DocumentClassification, ) -> (stream_types::ResearchDraftOutput, types::ResearchDraftOutput));
+baml_function_async!(
+    DistillResearch(
+        document: impl AsRef<str> + BamlEncode,
+        classification: &types::DocumentClassification,
+    ) -> (
+        stream_types::ResearchDraftOutput,
+        types::ResearchDraftOutput
+    )
+);
 
-baml_function_async!(DistillResearchChunk(spans: &[types::SourceSpanInput], classification: &types::DocumentClassification, ) -> (stream_types::ResearchChunkOutput, types::ResearchChunkOutput));
+baml_function_async!(
+    DistillResearchChunk(
+        spans: &[types::SourceSpanInput],
+        classification: &types::DocumentClassification,
+    ) -> (
+        stream_types::ResearchChunkOutput,
+        types::ResearchChunkOutput
+    )
+);
 
-baml_function_async!(ExtractIntelligenceChunk(spans: &[types::SourceSpanInput], classification: &types::DocumentClassification, ) -> (stream_types::IntelligenceChunkOutput, types::IntelligenceChunkOutput));
+baml_function_async!(
+    ExtractIntelligenceChunk(
+        spans: &[types::SourceSpanInput],
+        classification: &types::DocumentClassification,
+    ) -> (
+        stream_types::IntelligenceChunkOutput,
+        types::IntelligenceChunkOutput
+    )
+);
 
 // =============================================================================
 // Client Struct
